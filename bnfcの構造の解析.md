@@ -30,3 +30,5 @@ maketarget = \case
 ```
 
 - `./src/BNFC/Backend/CPP/STL.hs` の内部に `makeCppStl` の関数がある
+- `SharedOptions` は `Options` と同じ型であり `./src/BNFC/Options.hs` に定義されている
+
