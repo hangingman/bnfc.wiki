@@ -2,7 +2,8 @@
 
 - エントリーポイント
   - BNFC.cabalを見る限りMain.hsがある
-```
+
+```haskell
 executable bnfc
   default-language:  Haskell2010
   main-is:           Main.hs
