@@ -32,3 +32,17 @@ maketarget = \case
 - `./src/BNFC/Backend/CPP/STL.hs` の内部に `makeCppStl` の関数がある
 - `SharedOptions` は `Options` と同じ型であり `./src/BNFC/Options.hs` に定義されている
 
+STL.hsは内部で```mkCppFile, mkCppFileWithHint```みたいな関数を呼び出してソースコードを生成する
+```haskell
+    mkCppFile         x = mkfile x comment
+    mkCppFileWithHint x = mkfile x commentWithEmacsModeHint
+```
+
+```mkCppFile, mkCppFileWithHint```は`mkFile`のラッパー
+
+```haskell
+-- | A specialized version of `tell` that adds a file and its content to the
+-- list of generated files.
+mkfile :: FileContent c => FilePath -> MakeComment -> c -> MkFiles ()
+mkfile path f content = tell [GeneratedFile path f (fileContentToString content)]
+```
