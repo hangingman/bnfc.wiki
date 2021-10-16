@@ -11,3 +11,19 @@ executable bnfc
 ```
 
 - `./source/main/Main.hs` がある
+  - 内部でオプションを解析して、`maketarget`を実行
+  - 今回の改修箇所は `makeCppStl`
+```haskell
+maketarget :: Target -> SharedOptions -> CF -> Backend
+maketarget = \case
+    TargetC            -> makeC
+    TargetCpp          -> makeCppStl
+    TargetCppNoStl     -> makeCppNoStl
+    TargetHaskell      -> makeHaskell
+    TargetHaskellGadt  -> makeHaskellGadt
+    TargetLatex        -> makeLatex
+    TargetJava         -> makeJava
+    TargetOCaml        -> makeOCaml
+    TargetPygments     -> makePygments
+    TargetCheck        -> error "impossible"
+```
