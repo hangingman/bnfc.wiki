@@ -28,3 +28,5 @@ maketarget = \case
     TargetPygments     -> makePygments
     TargetCheck        -> error "impossible"
 ```
+
+- `./src/BNFC/Backend/CPP/STL.hs` の内部に `makeCppStl` の関数がある
