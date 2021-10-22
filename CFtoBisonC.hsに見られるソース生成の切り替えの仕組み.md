@@ -32,3 +32,30 @@ makeCppStl opts cf = do
                 else
                   cf2CPPAbsBeyondAnsi
 ```
+
+- ```source/src/BNFC/Backend/C/CFtoFlexC.hs``` にて以下のように`CParser`, `CppParser`での分岐を実装している
+```haskell
+data ParserMode
+  = CParser Bool String    -- ^ @C@ (@False@) or @C++ no STL@ (@True@) mode, with @name@ to use as prefix.
+  | CppParser InPackage String    -- ^ @C++@ mode, with optional package name
+
+parserName :: ParserMode -> String
+parserName = \case
+  CParser   _ n -> n
+  CppParser p n -> fromMaybe n p
+
+parserPackage :: ParserMode -> InPackage
+parserPackage = \case
+  CParser   _ _ -> Nothing
+  CppParser p _ -> p
+
+cParser :: ParserMode -> Bool
+cParser = \case
+  CParser   b _ -> not b
+  CppParser _ _ -> False
+
+stlParser :: ParserMode -> Bool
+stlParser = \case
+  CParser   _ _ -> False
+  CppParser _ _ -> True
+```
