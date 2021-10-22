@@ -14,32 +14,15 @@ makeCppStl opts cf = do
     mkCppFile "Absyn.C" cfile
     mkCppFile "Buffer.H" bufferH
     mkCppFile "Buffer.C" $ bufferC "Buffer.H"
-    let (flex, env) = cf2flex parserMode cf
+    let (flex, env) = cf2flex parserMode cf -- ← ここで使ってる
     mkCppFileWithHint (name ++ ".l") flex
-    mkCppFileWithHint (name ++ ".y") $ cf2Bison (linenumbers opts) parserMode cf env
-    mkCppFile "Parser.H" $
-      mkHeaderFile (inPackage opts) cf (allParserCats cf) (toList $ allEntryPoints cf) (Map.elems env)
-    mkCppFile "ParserError.H" $ printParseErrHeader (inPackage opts)
-    let (skelH, skelC) = cf2CVisitSkel True (inPackage opts) cf
-    mkCppFile "Skeleton.H" skelH
-    mkCppFile "Skeleton.C" skelC
-    let (prinH, prinC) = cf2CPPPrinter True (inPackage opts) cf
-    mkCppFile "Printer.H" prinH
-    mkCppFile "Printer.C" prinC
-    mkCppFile "Test.C" (cpptest (inPackage opts) cf)
-    Makefile.mkMakefile opts $ makefile prefix name compileOpt
+    mkCppFileWithHint (name ++ ".y") $ cf2Bison (linenumbers opts) parserMode cf env -- ← ここで使ってる
+    ...(コード略）...
   where
-    name :: String
-    name = lang opts
-    -- The prefix is a string used by flex and bison
-    -- that is prepended to generated function names.
-    -- It should be a valid C identifier.
-    prefix :: String
-    prefix = snakeCase_ name ++ "_"
-    compileOpt :: String
+    ...(コード略）...
     -- Compile option used by Makefile
     compileOpt = if Ansi == ansi opts then "--ansi" else "-std=c++14"
-    parserMode :: ParserMode  -- <-- ここ
+    parserMode :: ParserMode  -- ← ここで定義
     parserMode = CppParser (inPackage opts) prefix
     mkCppFile         x = mkfile x comment
     mkCppFileWithHint x = mkfile x commentWithEmacsModeHint
