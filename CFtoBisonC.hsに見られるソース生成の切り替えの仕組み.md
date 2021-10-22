@@ -1,8 +1,10 @@
 ### CFtoBisonC.hs
 
-- 以下のようなswitchの仕組みがある
+以下にswitchの仕組みを記載する
 
 ```source/src/BNFC/Backend/CPP/STL.hs:``` の中で
+
+- ```ParserMode``` がある
 
 ```haskell
 makeCppStl :: SharedOptions -> CF -> MkFiles ()
@@ -37,7 +39,7 @@ makeCppStl opts cf = do
     compileOpt :: String
     -- Compile option used by Makefile
     compileOpt = if Ansi == ansi opts then "--ansi" else "-std=c++14"
-    parserMode :: ParserMode
+    parserMode :: ParserMode  -- <-- ここ
     parserMode = CppParser (inPackage opts) prefix
     mkCppFile         x = mkfile x comment
     mkCppFileWithHint x = mkfile x commentWithEmacsModeHint
