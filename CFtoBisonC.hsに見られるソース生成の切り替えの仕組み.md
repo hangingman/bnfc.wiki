@@ -14,15 +14,15 @@ makeCppStl opts cf = do
     mkCppFile "Absyn.C" cfile
     mkCppFile "Buffer.H" bufferH
     mkCppFile "Buffer.C" $ bufferC "Buffer.H"
-    let (flex, env) = cf2flex parserMode cf -- ← ここで使ってる
+    let (flex, env) = cf2flex parserMode cf -- ← ***ここで使ってる***
     mkCppFileWithHint (name ++ ".l") flex
-    mkCppFileWithHint (name ++ ".y") $ cf2Bison (linenumbers opts) parserMode cf env -- ← ここで使ってる
+    mkCppFileWithHint (name ++ ".y") $ cf2Bison (linenumbers opts) parserMode cf env -- ← ***ここで使ってる***
     ...(コード略）...
   where
     ...(コード略）...
     -- Compile option used by Makefile
     compileOpt = if Ansi == ansi opts then "--ansi" else "-std=c++14"
-    parserMode :: ParserMode  -- ← ここで定義
+    parserMode :: ParserMode  -- ← ***ここで定義***
     parserMode = CppParser (inPackage opts) prefix
     mkCppFile         x = mkfile x comment
     mkCppFileWithHint x = mkfile x commentWithEmacsModeHint
