@@ -35,6 +35,15 @@
 %lex-param   { yyscan_t scanner }  // サンプルだと %lex-param { calc_driver& driver }
 %parse-param { yyscan_t scanner }  // サンプルだと %parse-param { calc_driver& driver }
 
+// bnfcのyyscan_t はどこから来てるかと言うと, 以下のようにflex側の構造体をそのまま持ってきている。これいる？
+, "/* The type yyscan_t is defined by flex, but we need it in the parser already. */"
+, "#ifndef YY_TYPEDEF_YY_SCANNER_T"
+, "#define YY_TYPEDEF_YY_SCANNER_T"
+, "typedef void* yyscan_t;"
+, "#endif"
+```
+
+```bison
 /* Argument to the parser to be filled with the parsed tree. */
 %parse-param { YYSTYPE *result }
 ```
