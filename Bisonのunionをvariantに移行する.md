@@ -49,4 +49,4 @@
 %parse-param { YYSTYPE *result }
 ```
 
-どうやら `%parse-param` は複数回指定でき、順番に`yyparse`に渡されるみたいだ。
+どうやら `%parse-param` は複数回指定でき、順番に`yyparse`に渡されるみたいだ([4.1 The Parser Function yyparse](https://www.gnu.org/software/bison/manual/html_node/Parser-Function.html)。
