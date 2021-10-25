@@ -1,5 +1,6 @@
 # Bisonのunionをvariantに移行する
 
+## union -> variant
 - [10.1.4.2 C++ Variants](https://www.gnu.org/software/bison/manual/html_node/C_002b_002b-Variants.html) より
 
 以下のようなunionを使った定義が
@@ -17,4 +18,23 @@
 ```cpp
 %token <int> NUMBER;
 %token <std::string> STRING;
+```
+
+## lexer/parserで使われる引数定義
+
+この辺よくわからない
+
+```bison
+// .yy ファイルの定義
+// ref: https://alpha-netzilla.blogspot.com/2010/07/flex-bison.html
+// ---
+// 引数の設定
+// パーサから呼び出すスキャナと引数を使って連携を取れる
+// 参照渡しをすることでリエントラント(再入可能)な構文解析器の生成が可能となる
+// 引数を使わない場合は、外部変数や外部関数を使うことになる
+%lex-param   { yyscan_t scanner }  // サンプルだと %lex-param { calc_driver& driver }
+%parse-param { yyscan_t scanner }  // サンプルだと %parse-param { calc_driver& driver }
+
+/* Argument to the parser to be filled with the parsed tree. */
+%parse-param { YYSTYPE *result }
 ```
