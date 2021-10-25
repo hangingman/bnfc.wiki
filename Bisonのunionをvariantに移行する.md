@@ -43,7 +43,10 @@
 , "#endif"
 ```
 
+以下の部分にも `%parse-param` が設定されている
 ```bison
 /* Argument to the parser to be filled with the parsed tree. */
 %parse-param { YYSTYPE *result }
 ```
+
+どうやら `%parse-param` は複数回指定でき、順番に`yyparse`に渡されるみたいだ。
