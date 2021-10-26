@@ -54,6 +54,7 @@
 - 方針: driver classを定義する
   - xx_Driver.C  ... Driverクラスの実装
   - xx_Driver.H  ... Driverクラスを定義
+  - xx_Parser.H  ... `%define api.parser.class {xx_Parser}` を.yyファイルで定義しとく
   - xx_Scanner.H ... flexのscannerを定義 `xx_Scanner : public yyFlexLexer`
 
 parseは内部でParserとScannerのオブジェクトを作成するので引数で渡す必要はなくなる
