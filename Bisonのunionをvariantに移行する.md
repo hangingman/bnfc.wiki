@@ -52,10 +52,13 @@
 どうやら `%parse-param` は複数回指定でき、順番に`yyparse`に渡されるみたいだ([4.1 The Parser Function yyparse](https://www.gnu.org/software/bison/manual/html_node/Parser-Function.html))。
 
 - 方針: driver classを定義する
-  - xx_Driver.C  ... Driverクラスの実装
-  - xx_Driver.H  ... Driverクラスを定義
-  - xx_Parser.H  ... `%define api.parser.class {xx_Parser}` を.yyファイルで定義しとく
-  - xx_Scanner.H ... flexのscannerを定義 `xx_Scanner : public yyFlexLexer`
+  - .yyファイル
+    - `%define parser_class_name {xx_Parser}` を定義
+  - Driverの実装
+    - xx_Driver.C  ... Driverクラスの実装
+    - xx_Driver.H  ... Driverクラスを定義
+    - xx_Parser.H  ... `%define api.parser.class {xx_Parser}` を.yyファイルで定義しとく
+    - xx_Scanner.H ... flexのscannerを定義 `xx_Scanner : public yyFlexLexer`
 
 parseは内部でParserとScannerのオブジェクトを作成するので引数で渡す必要はなくなる
 
