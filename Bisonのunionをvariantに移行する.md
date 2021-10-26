@@ -54,3 +54,20 @@
 - 方針
   - 簡単なdriver classを定義する
  
+## 複数entry-point
+
+- [13.5 Multiple start-symbols](https://www.gnu.org/software/bison/manual/html_node/Multiple-start_002dsymbols.html)
+  - ダミーのtokenを用意することで複数entry-pointが実装可能
+
+```cpp
+%token START_FOO START_BAR;
+%start start;
+start:
+  START_FOO foo
+| START_BAR bar;
+```
+
+
+
+
+
