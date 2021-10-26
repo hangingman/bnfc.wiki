@@ -22,7 +22,7 @@
 
 ## lexer/parserで使われる引数定義
 
-この辺よくわからない
+この辺よくわからないので調べた。[Flex and Bison in C++](http://www.jonathanbeard.io/tutorials/FlexBisonC++)より…
 
 ```bison
 // .yy ファイルの定義
