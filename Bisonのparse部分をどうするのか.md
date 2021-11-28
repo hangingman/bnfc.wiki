@@ -1,3 +1,34 @@
 # Bisonのparse部分をどうするのか
 
 ## 元の構造(C言語ベース)とC++の構造比較
+
+- 元の構造(C言語ベース)
+
+```cpp
+// https://github.com/HobbyOSs/opennask/blob/master/src/bnfc/parser.hh
+// parser.H
+Program* pProgram(FILE *inp);
+
+// https://github.com/HobbyOSs/opennask/blob/b60f72b7c32adffab234fdf544d82684b278e91b/src/bnfc/parser.cc#L4393
+// parser.C
+/* Entrypoint: parse Program* from file. */
+Program* pProgram(FILE *inp)
+{
+  YYSTYPE result;
+  yyscan_t scanner = nask__initialize_lexer(inp);
+  if (!scanner) {
+    fprintf(stderr, "Failed to initialize lexer.\n");
+    return 0;
+  }
+  int error = yyparse(scanner, &result);
+  nask_lex_destroy(scanner);
+  if (error)
+  { /* Failure */
+    return 0;
+  }
+  else
+  { /* Success */
+    return result.program_;
+  }
+}
+```
