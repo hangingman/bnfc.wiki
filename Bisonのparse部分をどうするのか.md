@@ -76,7 +76,7 @@ Nask::NaskDriver::parse_helper( std::istream &stream )
         exit( EXIT_FAILURE );
     }
     const int accept( 0 );
-    if( parser->parse() != accept ) {
+    if( parser->parse() != accept ) {  // <-- ここの引数なし parse() がどこで生成されているのかわからない
         std::cerr << "Parse failed!!\n";
     }
     return;
