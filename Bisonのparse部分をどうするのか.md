@@ -41,7 +41,7 @@ std::unique_ptr<Program>
 Nask::NaskDriver::pProgram( std::istream &stream )
 {
     parse_helper( stream );
-    return this.XXX;
+    return this->program_;
 }
 
 void
