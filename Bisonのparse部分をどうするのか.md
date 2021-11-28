@@ -32,3 +32,66 @@ Program* pProgram(FILE *inp)
   }
 }
 ```
+
+- C++ベース
+
+```cpp
+
+void
+Nask::NaskDriver::parse( const char * const filename )
+{
+    /**
+     * Remember, if you want to have checks in release mode
+     * then this needs to be an if statement
+     */
+    assert( filename != nullptr );
+    std::ifstream in_file( filename );
+    if( ! in_file.good() )
+    {
+        exit( EXIT_FAILURE );
+    }
+    parse_helper( in_file );
+    return;
+}
+
+void
+Nask::NaskDriver::parse( std::istream &stream )
+{
+    if( ! stream.good()  && stream.eof() ) {
+        return;
+    }
+    parse_helper( stream );
+    return;
+}
+
+void
+Nask::NaskDriver::parse_helper( std::istream &stream )
+{
+
+    scanner.reset();
+    try {
+        scanner = std::make_unique<Nask::NaskScanner>( &stream );
+    } catch( std::bad_alloc &ba ) {
+        std::cerr << "Failed to allocate scanner: ("
+                  << ba.what()
+                  << "), exiting!!\n";
+        exit( EXIT_FAILURE );
+    }
+
+    parser.reset();
+    try {
+        parser = std::make_unique<Nask::NaskParser>((*scanner), (*this));
+    } catch( std::bad_alloc &ba ) {
+        std::cerr << "Failed to allocate parser: ("
+                  << ba.what()
+                  << "), exiting!!\n";
+        exit( EXIT_FAILURE );
+    }
+    const int accept( 0 );
+    if( parser->parse() != accept ) {
+        std::cerr << "Parse failed!!\n";
+    }
+    return;
+}
+
+```
