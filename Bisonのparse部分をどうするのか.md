@@ -36,10 +36,12 @@ Program* pProgram(FILE *inp)
 - C++ベース
 
 ```cpp
-/* Entrypoint: parse Program* from stream. */
-Program* pProgram( std::istream &stream )
+/* Entrypoint: parse std::unique_ptr<Program> from stream. */
+std::unique_ptr<Program>
+Nask::NaskDriver::pProgram( std::istream &stream )
 {
-
+    parse_helper( stream );
+    return this.XXX;
 }
 
 void
