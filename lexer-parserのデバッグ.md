@@ -1,0 +1,42 @@
+# lexer/parserのデバッグ
+
+## Test用のcmake設定
+
+```cmake
+message(STATUS "Entering directory .")
+cmake_minimum_required(VERSION 3.1.0 FATAL_ERROR)
+project(root CXX)
+
+add_subdirectory(backward-cpp)
+
+include_directories(${root_SOURCE_DIR} ${root_BINARY_DIR})
+find_package(FLEX REQUIRED)
+find_package(BISON REQUIRED)
+
+flex_target(lexer nask.ll "${CMAKE_CURRENT_BINARY_DIR}/Lexer.cc")
+bison_target(parser nask.yy "${CMAKE_CURRENT_BINARY_DIR}/Parser.cc")
+
+set(Testnask_SRCS
+  Absyn.cc
+  Absyn.hh
+  Buffer.cc
+  Buffer.hh
+  Test.cc
+  ${CMAKE_CURRENT_BINARY_DIR}/Parser.cc
+  Parser.hh
+  ParserError.hh
+  ${CMAKE_CURRENT_BINARY_DIR}/Lexer.cc
+  Skeleton.cc
+  Skeleton.hh
+  Printer.cc
+  Printer.hh
+  Driver.cc
+  Driver.hh
+  Scanner.hh)
+
+add_executable(Testnask ${Testnask_SRCS} ${BACKWARD_ENABLE})
+set_property(TARGET Testnask PROPERTY CXX_STANDARD 14)
+add_backward(Testnask)
+target_link_libraries(Testnask bfd)
+target_link_libraries(Testnask dl)
+```
