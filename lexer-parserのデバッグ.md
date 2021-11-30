@@ -54,3 +54,20 @@ cmake -H. -Bbuild -G "Ninja" -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 #cd build && cd ..
 ```
+
+## cloneでセグフォ
+
+```bison
+// #0    Source "/home/hiroyuki/git/bnfc-nask/build/nask.yy", line 431, in parse [0x562ebb114e22]
+// Segmentation fault (Address not mapped to object [(nil)])
+
+ListMnemonicArgs : MnemonicArgs {
+  $$ = std::make_unique<ListMnemonicArgs>();
+  $$->cons(
+    $1->clone()  <-- line 431, in parse
+  );
+  driver.listmnemonicargs_ = std::move($$);
+ }
+  | MnemonicArgs _COMMA ListMnemonicArgs { $3->cons($1->clone()); driver.listmnemonicargs_ = std::move($$); }
+;
+```
