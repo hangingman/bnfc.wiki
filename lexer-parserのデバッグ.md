@@ -1,7 +1,9 @@
 # lexer/parserのデバッグ
 
 ## Test用のcmake設定
-- セグフォのデバッグのため、backward-cppを再び使う
+
+<details>
+<summary>セグフォのデバッグのため、backward-cppを再び使う</summary>
 
 ```cmake
 message(STATUS "Entering directory .")
@@ -41,6 +43,7 @@ add_backward(Testnask)
 target_link_libraries(Testnask bfd)
 target_link_libraries(Testnask dl)
 ```
+</details>
 
 同じディレクトリにビルドシェル(rebuild.sh)を置く
 ```shell
