@@ -71,3 +71,8 @@ ListMnemonicArgs : MnemonicArgs {
   | MnemonicArgs _COMMA ListMnemonicArgs { $3->cons($1->clone()); driver.listmnemonicargs_ = std::move($$); }
 ;
 ```
+
+## ASTのデバッグが必要
+
+- どうやらbison/flexで作成したASTのクラス内にデータがうまく入っていない
+-> もう少し小さなBNFを使い、デバッグする
