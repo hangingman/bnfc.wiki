@@ -108,3 +108,24 @@ Exp2 : _INTEGER_ { $$ = std::make_unique<EInt>($1); }  <-- テキストのうち
   | _LPAREN Exp _RPAREN { $$ = std::move($2); }
 ;
 ```
+
+
+全体的にshared_ptrに変えて、素直にコピーしたほうが良さそう
+
+```bison
+%start Exp
+
+%%
+
+Exp : Exp _PLUS Exp1 { $$ = std::make_shared<EAdd>($1, $3); } // トップ要素がExp(`%start Exp`)なので
+  | Exp _MINUS Exp1 { $$ = std::make_shared<ESub>($1, $3); }  // 最終的な読み出し結果を driver.exp_ = std::move($$); で
+  | Exp1 { $$ = std::move($1); }                              // 格納しないといけない（逆に、トップ要素以外ではstd::moveをするとまずい）
+;
+Exp1 : Exp1 _STAR Exp2 { $$ = std::make_shared<EMul>($1, $3); }
+  | Exp1 _SLASH Exp2 { $$ = std::make_shared<EDiv>($1, $3); }
+  | Exp2 { $$ = std::move($1); }
+;
+Exp2 : _INTEGER_ { $$ = std::make_shared<EInt>($1); }  <-- テキストのうち23, 4, 70等はここで読み込めている
+  | _LPAREN Exp _RPAREN { $$ = std::move($2); }
+;
+```
