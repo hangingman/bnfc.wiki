@@ -81,9 +81,15 @@ ListMnemonicArgs : MnemonicArgs {
 ## ASTのデバッグが必要
 
 - どうやらbison/flexで作成したASTのクラス内にデータがうまく入っていない
--> もう少し小さなBNFを使い、デバッグする
+  - もう少し小さなBNFを使い、デバッグする
 
-いろいろわかった。
+以下のようなテキストを読み込むとして
+```shell
+$ cat test.txt 
+23 + 4 * 70
+```
+
+以下、コメント
 
 ```bison
 %start Exp
