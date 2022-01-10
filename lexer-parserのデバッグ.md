@@ -57,6 +57,11 @@ cmake --build build
 
 ## cloneでセグフォ
 
+- std::moveしてないだけだった
+
+<details>
+<summary>ログ</summary>
+
 ```bison
 // #0    Source "/home/hiroyuki/git/bnfc-nask/build/nask.yy", line 431, in parse [0x562ebb114e22]
 // Segmentation fault (Address not mapped to object [(nil)])
@@ -71,6 +76,7 @@ ListMnemonicArgs : MnemonicArgs {
   | MnemonicArgs _COMMA ListMnemonicArgs { $3->cons($1->clone()); driver.listmnemonicargs_ = std::move($$); }
 ;
 ```
+</details>
 
 ## ASTのデバッグが必要
 
