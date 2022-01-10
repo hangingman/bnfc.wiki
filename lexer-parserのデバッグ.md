@@ -76,3 +76,23 @@ ListMnemonicArgs : MnemonicArgs {
 
 - どうやらbison/flexで作成したASTのクラス内にデータがうまく入っていない
 -> もう少し小さなBNFを使い、デバッグする
+
+いろいろわかった。
+
+```bison
+%start Exp
+
+%%
+
+Exp : Exp _PLUS Exp1 { $$ = std::make_unique<EAdd>($1, $3); }
+  | Exp _MINUS Exp1 { $$ = std::make_unique<ESub>($1, $3); }
+  | Exp1 { $$ = std::move($1); }
+;
+Exp1 : Exp1 _STAR Exp2 { $$ = std::make_unique<EMul>($1, $3); }
+  | Exp1 _SLASH Exp2 { $$ = std::make_unique<EDiv>($1, $3); }
+  | Exp2 { $$ = std::move($1); }
+;
+Exp2 : _INTEGER_ { $$ = std::make_unique<EInt>($1); }
+  | _LPAREN Exp _RPAREN { $$ = std::move($2); }
+;
+```
