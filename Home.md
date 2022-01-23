@@ -6,8 +6,9 @@ Welcome to the bnfc(fork) wiki!
 - [Bisonのunionをvariantに移行する](https://github.com/hangingman/bnfc/wiki/Bison%E3%81%AEunion%E3%82%92variant%E3%81%AB%E7%A7%BB%E8%A1%8C%E3%81%99%E3%82%8B)
 - [Bisonのparse部分をどうするのか](https://github.com/hangingman/bnfc/wiki/Bison%E3%81%AEparse%E9%83%A8%E5%88%86%E3%82%92%E3%81%A9%E3%81%86%E3%81%99%E3%82%8B%E3%81%AE%E3%81%8B)
 - [lexer parserのデバッグ](https://github.com/hangingman/bnfc/wiki/lexer-parser%E3%81%AE%E3%83%87%E3%83%90%E3%83%83%E3%82%B0)
+- [bisonのyyファイルにおけるparseの問題](https://github.com/hangingman/bnfc/wiki/bison%E3%81%AEyy%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8Bparse%E3%81%AE%E5%95%8F%E9%A1%8C)
 
-### 各種リンク
+### 各種参考リンク
 
 #### AST & smart-pointer 
 - [Copy constructor for a class with unique_ptr](https://stackoverflow.com/a/16030243/2565527)
