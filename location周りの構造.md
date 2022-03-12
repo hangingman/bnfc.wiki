@@ -1,7 +1,7 @@
 [Calc++ Scanner](https://www.gnu.org/software/bison/manual/html_node/Calc_002b_002b-Scanner.html) に記載の通りにすれば良いとは思う
 
 
-- `.l` ファイルの中で
+- `.l` ファイルの中で、yylex実行時のlocationの処理を記述できる
 ```
 %{
   // Code run each time a pattern is matched.
@@ -19,4 +19,13 @@
 
 {blank}+   loc.step ();
 \n+        loc.lines (yyleng); loc.step ();
+```
+
+- `drv` はDriverクラスのことで、YY_DECLの定義を書く際に引数に入っているから参照できるのだと思われる
+```
+// Give Flex the prototype of yylex we want ...
+# define YY_DECL \
+  yy::parser::symbol_type yylex (driver& drv)
+// ... and declare it for the parser's sake.
+YY_DECL;
 ```
