@@ -81,7 +81,7 @@ C++の方はどうやらlocationが行数、positionが文字数の範囲を保�
 - コンストラクタ
 ```location (const position& begin, const position& end)```
 
-```
+```cpp
   class location
   {
   public:
