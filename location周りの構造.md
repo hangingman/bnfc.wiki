@@ -118,13 +118,6 @@ C++の方はどうやらlocationが行数、positionが文字数の範囲を保�
     counter_type line;
     /// Current column number.
     counter_type column;
-
-  private:
-    /// Compute max (min, lhs+rhs).
-    static counter_type add_ (counter_type lhs, counter_type rhs, counter_type min)
-    {
-      return lhs + rhs < min ? min : lhs + rhs;
-    }
   };
 ```
 
@@ -133,8 +126,8 @@ C++の方はどうやらlocationが行数、positionが文字数の範囲を保�
 ```
 | _KW_XOR { 
                 $$ = std::make_shared<OpcodesXOR>();
-                $$->line_number = @$.begin;
-                $$->char_number = @$.end;
+                $$->line_number = @$.begin.line;
+                $$->char_number = @$.begin.column;
                 driver.opcode_ = $$;
         }
 ```
