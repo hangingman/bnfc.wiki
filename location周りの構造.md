@@ -1,5 +1,6 @@
 [Calc++ Scanner](https://www.gnu.org/software/bison/manual/html_node/Calc_002b_002b-Scanner.html) に記載の通りにすれば良いとは思う
 
+## Bison/Flex location周りの構造
 
 - `.l` ファイルの中で、yylex実行時のlocationの処理を記述できる
 ```
@@ -45,11 +46,20 @@ YY_DECL;
 #endif
 ```
 
+## 修正箇所
+
 なんかyyファイルの中で、以下のような処理を書きたいのだがCのIFとC++のIFで名称が違うように見える。
 ```
-| _KW_XOR { $$ = std::make_shared<OpcodesXOR>(); $$->line_number = @$.first_line; $$->char_number = @$.first_column; driver.opcode_ = $$; }
+| _KW_XOR { 
+                $$ = std::make_shared<OpcodesXOR>();
+                $$->line_number = @$.first_line;
+                $$->char_number = @$.first_column;
+                driver.opcode_ = $$;
+        }
 ```
 
+- C向けIFのドキュメント
+  - [3.6.1 Data Type of Locations](http://gnu.ist.utl.pt/software/bison/manual/html_mono/bison.html#Location-Type)
 
 - C++向けIFのドキュメントは以下
   - [10.1.5.2 C++ location](https://www.gnu.org/software/bison/manual/html_node/C_002b_002b-location.html)
