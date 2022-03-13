@@ -73,6 +73,11 @@ YY_DECL;
 
 - C++向けIFのドキュメントは以下
   - [10.1.5.2 C++ location](https://www.gnu.org/software/bison/manual/html_node/C_002b_002b-location.html)
+  - [10.1.5.1 C++ position](https://www.gnu.org/software/bison/manual/html_node/C_002b_002b-position.html)
+
+C++の方はどうやらlocationが行数、positionが文字数の範囲を保持するようだ
+
+```location (const position& begin, const position& end)```
 
 書き換え後
 
