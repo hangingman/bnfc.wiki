@@ -73,3 +73,14 @@ YY_DECL;
 
 - C++向けIFのドキュメントは以下
   - [10.1.5.2 C++ location](https://www.gnu.org/software/bison/manual/html_node/C_002b_002b-location.html)
+
+書き換え後
+
+```
+| _KW_XOR { 
+                $$ = std::make_shared<OpcodesXOR>();
+                $$->line_number = @$.begin;
+                $$->char_number = @$.end;
+                driver.opcode_ = $$;
+        }
+```
