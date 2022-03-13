@@ -44,3 +44,12 @@ YY_DECL;
     )
 #endif
 ```
+
+なんかyyファイルの中で、以下のような処理を書きたいのだがCのIFとC++のIFで名称が違うように見える。
+```
+| _KW_XOR { $$ = std::make_shared<OpcodesXOR>(); $$->line_number = @$.first_line; $$->char_number = @$.first_column; driver.opcode_ = $$; }
+```
+
+
+- C++向けIFのドキュメントは以下
+  - [10.1.5.2 C++ location](https://www.gnu.org/software/bison/manual/html_node/C_002b_002b-location.html)
