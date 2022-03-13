@@ -29,3 +29,18 @@
 // ... and declare it for the parser's sake.
 YY_DECL;
 ```
+
+今は以下のように `Scanner.hh` に `YY_DECL` を設定している
+
+```
+// Flex expects the signature of yylex to be defined in the macro YY_DECL, and
+// the C++ parser expects it to be declared.
+#ifndef YY_DECL
+#define YY_DECL \
+    int         \
+    Nask::NaskScanner::lex(                        \
+    Nask::NaskParser::semantic_type* const yylval, \
+    Nask::NaskParser::location_type* yylloc        \
+    )
+#endif
+```
