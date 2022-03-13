@@ -62,6 +62,7 @@ YY_DECL;
   - [3.6.1 Data Type of Locations](http://gnu.ist.utl.pt/software/bison/manual/html_mono/bison.html#Location-Type)
 
 ```
+     // 構造体の中に行数と処理対象の文字列の範囲情報が平たく設定されている
      typedef struct YYLTYPE
      {
        int first_line;
@@ -77,7 +78,27 @@ YY_DECL;
 
 C++の方はどうやらlocationが行数、positionが文字数の範囲を保持するようだ
 
+- コンストラクタ
 ```location (const position& begin, const position& end)```
+
+```
+  class location
+  {
+  public:
+    /// Type for file name.
+    typedef position::filename_type filename_type;
+    /// Type for line and column numbers.
+    typedef position::counter_type counter_type;
+
+  ...
+
+  public:
+    /// Beginning of the located region.
+    position begin;
+    /// End of the located region.
+    position end;
+  };
+```
 
 書き換え後
 
