@@ -61,5 +61,15 @@ YY_DECL;
 - C向けIFのドキュメント
   - [3.6.1 Data Type of Locations](http://gnu.ist.utl.pt/software/bison/manual/html_mono/bison.html#Location-Type)
 
+```
+     typedef struct YYLTYPE
+     {
+       int first_line;
+       int first_column;
+       int last_line;
+       int last_column;
+     } YYLTYPE;
+```
+
 - C++向けIFのドキュメントは以下
   - [10.1.5.2 C++ location](https://www.gnu.org/software/bison/manual/html_node/C_002b_002b-location.html)
