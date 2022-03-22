@@ -7,5 +7,5 @@ $ cd /path/to/bnfc
 $ cabal update
 
 // コンパイル済みバイナリをcabalの実行ファイルインストールディレクトリへ
-$ cabal install all:exes
+$ cabal install all:exes --overwrite-policy=always
 ```
