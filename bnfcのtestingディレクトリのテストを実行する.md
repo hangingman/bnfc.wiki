@@ -11,7 +11,10 @@ $ cabal install all:exes --overwrite-policy=always
 
 // testingディレクトリに移動
 $ cd testing/
-$ bnfc-system-tests
+
+// 環境変数読み込み
+$ . scripts/env
+$ make
 ```
 
 ## 失敗しているテスト
