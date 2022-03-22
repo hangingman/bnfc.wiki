@@ -14,7 +14,7 @@ $ cd testing/
 
 // 環境変数読み込み
 $ . scripts/env
-$ make
+$ make 2>&1 | tee make-log
 ```
 
 ## 失敗しているテスト
