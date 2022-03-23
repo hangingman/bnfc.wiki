@@ -29,6 +29,13 @@ $ make 2>&1 | tee make-log
   - ```cabal run bnfc-system-tests -- -n PATTERN``` でテストをフィルターできるようになった
 
 - テストの分割
+  - `tests:C`
+  - `tests:C++`
+  - `tests:Java`
+  - `tests:OCaml`
+  - `tests:Haskell`
+  - `tests:OCaml`
+  - その他
 
 ### テストの全体表示
 
