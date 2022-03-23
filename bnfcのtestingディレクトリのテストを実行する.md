@@ -34,7 +34,6 @@ $ make 2>&1 | tee make-log
   - `tests:Java`
   - `tests:OCaml`
   - `tests:Haskell`
-  - `tests:OCaml`
   - その他
 
 ### テストの全体表示
