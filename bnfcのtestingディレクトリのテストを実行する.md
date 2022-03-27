@@ -6,11 +6,11 @@ $ cd /path/to/bnfc
 // 必要であれば
 $ cabal update
 
-// コンパイル済みバイナリをcabalの実行ファイルインストールディレクトリへ
-$ cabal install all:exes --overwrite-policy=always
-
 // testingディレクトリに移動
 $ cd testing/
+
+// コンパイル済みバイナリをcabalの実行ファイルインストールディレクトリへ
+$ cabal install BNFC:exes --overwrite-policy=always
 
 // JavaはJava11である必要がある
 $ java -version
