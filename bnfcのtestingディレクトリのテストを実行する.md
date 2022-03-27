@@ -26,7 +26,7 @@ $ make 2>&1 | tee make-log
 ### 改良
 - system testに引数を渡せるようにした
   - https://github.com/hangingman/bnfc/pull/5/commits/3eefc3ad9d613f8551dca4b7b83066a3dc35e553
-  - ```cabal run bnfc-system-tests -- -n PATTERN``` でテストをフィルターできるようになった
+  - ```cabal run bnfc-system-tests -- PATTERN``` でテストをフィルターできるようになった
 
 - テストの分割
   - `tests:C`
