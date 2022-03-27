@@ -19,7 +19,7 @@ OpenJDK Runtime Environment (build 11.0.12+7-post-Debian-2)
 OpenJDK 64-Bit Server VM (build 11.0.12+7-post-Debian-2, mixed mode, sharing)
 
 // 環境変数読み込み
-$ . scripts/env
+$ source scripts/env
 $ make 2>&1 | tee make-log
 ```
 
