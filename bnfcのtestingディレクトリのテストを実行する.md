@@ -9,7 +9,7 @@ $ cabal update
 // testingディレクトリに移動
 $ cd testing/
 
-// コンパイル済みバイナリをcabalの実行ファイルインストールディレクトリへ
+// コンパイル済みバイナリをcabalの実行ファイルインストールディレクトリへ(~/.cabal/bin/)
 $ cabal install BNFC:exes --overwrite-policy=always
 
 // JavaはJava11である必要がある
