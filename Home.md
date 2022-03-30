@@ -9,6 +9,9 @@ Welcome to the bnfc(fork) wiki!
 - [lexer parserのデバッグ](https://github.com/hangingman/bnfc/wiki/lexer-parser%E3%81%AE%E3%83%87%E3%83%90%E3%83%83%E3%82%B0)
 - [bisonのyyファイルにおけるparseの問題](https://github.com/hangingman/bnfc/wiki/bison%E3%81%AEyy%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8Bparse%E3%81%AE%E5%95%8F%E9%A1%8C)
 
+nixpkgを実行すると早い
+https://github.com/marketplace/actions/cache-install-nix-packages
+
 ### 各種参考リンク
 
 #### AST & smart-pointer 
