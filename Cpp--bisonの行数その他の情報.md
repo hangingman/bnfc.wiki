@@ -24,3 +24,20 @@ typedef struct YYLTYPE
 C++ではどうなるのだろうか
 
 [3.5.1 Data Type of Locations](https://www.gnu.org/software/bison/manual/html_node/Location-Type.html)
+
+### 書き換え
+
+Cモードでは
+```
+@$.first_line
+```
+
+と書けていたものは
+
+```
+@$.begin.line
+```
+
+のようになるようだ
+- [example::location Class Reference](https://panthema.net/2007/flex-bison-cpp-example/flex-bison-cpp-example-0.1.2/doxygen-html/classexample_1_1location.html)
+- [example::position Class Reference](https://panthema.net/2007/flex-bison-cpp-example/flex-bison-cpp-example-0.1.2/doxygen-html/classexample_1_1position.html)
