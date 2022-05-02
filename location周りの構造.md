@@ -48,6 +48,17 @@ YY_DECL;
 #endif
 ```
 
+.llファイルの中に以下のように定義すれば、C++版のflexの構造体にエラー情報をうまく設定できる
+
+```flex
+%{
+#define YY_USER_ACTION \
+    loc.begin.line = loc.end.line; \
+    loc.begin.column = loc.end.column; \
+    ...
+%}
+```
+
 ## 修正箇所
 
 なんかyyファイルの中で、以下のような処理を書きたいのだがCのIFとC++のIFで名称が違うように見える。
