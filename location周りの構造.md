@@ -3,7 +3,8 @@
 ## Bison/Flex location周りの構造
 
 - `.l` ファイルの中で、yylex実行時のlocationの処理を記述できる
-```
+
+```c
 %{
   // Code run each time a pattern is matched.
   # define YY_USER_ACTION  loc.columns (yyleng);
@@ -23,7 +24,8 @@
 ```
 
 - `drv` はDriverクラスのことで、YY_DECLの定義を書く際に引数に入っているから参照できるのだと思われる
-```
+
+```c
 // Give Flex the prototype of yylex we want ...
 # define YY_DECL \
   yy::parser::symbol_type yylex (driver& drv)
@@ -33,7 +35,7 @@ YY_DECL;
 
 今は以下のように `Scanner.hh` に `YY_DECL` を設定している
 
-```
+```c
 // Flex expects the signature of yylex to be defined in the macro YY_DECL, and
 // the C++ parser expects it to be declared.
 #ifndef YY_DECL
@@ -49,7 +51,8 @@ YY_DECL;
 ## 修正箇所
 
 なんかyyファイルの中で、以下のような処理を書きたいのだがCのIFとC++のIFで名称が違うように見える。
-```
+
+```yacc
 | _KW_XOR { 
                 $$ = std::make_shared<OpcodesXOR>();
                 $$->line_number = @$.first_line;
@@ -61,7 +64,7 @@ YY_DECL;
 - C向けIFのドキュメント
   - [3.6.1 Data Type of Locations](http://gnu.ist.utl.pt/software/bison/manual/html_mono/bison.html#Location-Type)
 
-```
+```c
      // 構造体の中に行数と処理対象の文字列の範囲情報が平たく設定されている
      typedef struct YYLTYPE
      {
