@@ -84,6 +84,9 @@ C++の方はどうやらlocationが行数、positionが文字数の範囲を保�
 - コンストラクタ
 ```location (const position& begin, const position& end)```
 
+<details>
+<summary>class location</summary>
+
 ```cpp
   class location
   {
@@ -123,14 +126,5 @@ C++の方はどうやらlocationが行数、positionが文字数の範囲を保�
     counter_type column;
   };
 ```
+</details>
 
-書き換え後
-
-```
-| _KW_XOR { 
-                $$ = std::make_shared<OpcodesXOR>();
-                $$->line_number = @$.begin.line;
-                $$->char_number = @$.begin.column;
-                driver.opcode_ = $$;
-        }
-```
