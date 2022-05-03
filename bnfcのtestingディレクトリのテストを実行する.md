@@ -38,6 +38,9 @@ $ make 2>&1 | tee make-log
 
 ### テストの全体表示
 
+<details>
+<summary>テストの全体表示</summary>
+
 ```shell
 cabal run bnfc-system-tests -- -l
 Up to date
@@ -668,3 +671,4 @@ Up to date
 * OutputParser:linearizedTreeHeader:returns true on valid header (?:0)
 * Pygments backend:Pygments Backend
 ```
+</details>
