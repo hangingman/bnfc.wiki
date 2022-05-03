@@ -12,16 +12,22 @@ $ cd testing/
 // コンパイル済みバイナリをcabalの実行ファイルインストールディレクトリへ(~/.cabal/bin/)
 $ cabal install BNFC:exes --overwrite-policy=always
 
-// JavaはJava11である必要がある
+// JavaはJava11である必要がある https://qiita.com/seijikohara/items/56cc4ac83ef9d686fab2
+$ brew install openjdk@11
+$ brew install jenv
+
 $ java -version
 openjdk version "11.0.12" 2021-07-20
 OpenJDK Runtime Environment (build 11.0.12+7-post-Debian-2)
 OpenJDK 64-Bit Server VM (build 11.0.12+7-post-Debian-2, mixed mode, sharing)
 
-// ocamlyacc, menhirが必要
+// Ocaml はmenhirが必要
 $ brew install opam
 $ opam init
-$ opam install menhir ocamlyacc
+$ opam install menhir
+
+// Haskell
+$ cabal install hlint Agda
 
 // 環境変数読み込み
 $ source scripts/env
