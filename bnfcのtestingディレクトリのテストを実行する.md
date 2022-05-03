@@ -1,6 +1,6 @@
 # 手順
 
-```
+```shell
 $ cd /path/to/bnfc
 
 // 必要であれば
@@ -17,6 +17,11 @@ $ java -version
 openjdk version "11.0.12" 2021-07-20
 OpenJDK Runtime Environment (build 11.0.12+7-post-Debian-2)
 OpenJDK 64-Bit Server VM (build 11.0.12+7-post-Debian-2, mixed mode, sharing)
+
+// ocamlyacc, menhirが必要
+$ brew install opam
+$ opam init
+$ opam install menhir ocamlyacc
 
 // 環境変数読み込み
 $ source scripts/env
